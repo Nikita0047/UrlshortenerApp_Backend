@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using UrlShortenerApp.Data;
+using UrlShortenerApp.Services;
 
 namespace UrlShortenerApp
 {
@@ -12,6 +13,8 @@ namespace UrlShortenerApp
             // Add services to the container.
             builder.Services.AddDbContext<AppDbContext>(options =>
             options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+                builder.Services.AddScoped<IService, Service>();
 
             builder.Services.AddControllers();
             builder.Services.AddAuthorization();
