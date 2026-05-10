@@ -14,7 +14,7 @@ namespace UrlShortenerApp
             builder.Services.AddDbContext<AppDbContext>(options =>
             options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-                builder.Services.AddScoped<IService, Service>();
+            builder.Services.AddScoped<IService, Service>();
 
             builder.Services.AddControllers();
             builder.Services.AddAuthorization();
